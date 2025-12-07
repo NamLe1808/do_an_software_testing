@@ -1,0 +1,9 @@
+# Định nghĩa tham số
+Day:   1, 15, 28, 29, 30, 31
+Month: 2, 4, 12
+Year:  2024, 2025
+
+# Ràng buộc (Logic để loại bỏ ngày vô lý)
+IF [Month] = 2 THEN [Day] <> 30 AND [Day] <> 31;
+IF [Month] = 2 AND [Year] = 2025 THEN [Day] <> 29;
+IF [Month] = 4 THEN [Day] <> 31;

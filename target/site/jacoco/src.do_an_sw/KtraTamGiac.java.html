@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KtraTamGiac.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Do_An_SW</a> &gt; <a href="index.source.html" class="el_package">src.do_an_sw</a> &gt; <span class="el_source">KtraTamGiac.java</span></div><h1>KtraTamGiac.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package src.do_an_sw;
+
+/**
+ *
+ * @author ADMIN
+ */
+<span class="nc" id="L11">public class KtraTamGiac {</span>
+    public static String Tamgiac(double a, double b, double c) {
+        
+        // 1. Kiểm tra tính hợp lệ và cạnh dương
+<span class="fc bfc" id="L15" title="All 6 branches covered.">        if (a &lt;= 0 || b &lt;= 0 || c &lt;= 0) {</span>
+<span class="fc" id="L16">            return &quot;Cac canh phai lon hon 0&quot;;</span>
+        }
+        
+        // Kiểm tra Bất đẳng thức tam giác
+<span class="fc bfc" id="L20" title="All 6 branches covered.">        if (a + b &lt;= c || a + c &lt;= b || b + c &lt;= a) {</span>
+<span class="fc" id="L21">            return &quot;Khong phai la tam giac&quot;;</span>
+        }
+
+        // Kiểm tra Tam giác đều 
+<span class="fc bfc" id="L25" title="All 4 branches covered.">        if (a == b &amp;&amp; b == c) {</span>
+<span class="fc" id="L26">            return &quot;Tam giac deu&quot;;</span>
+        } 
+        
+        //  Kiểm tra Tam giác vuông 
+<span class="fc" id="L30">        double a2 =  a * a;</span>
+<span class="fc" id="L31">        double b2 =  b * b;</span>
+<span class="fc" id="L32">        double c2 =  c * c;</span>
+<span class="fc bfc" id="L33" title="All 6 branches covered.">        if (a2 + b2 == c2 || a2 + c2 == b2 || b2 + c2 == a2) {</span>
+            
+            // Nếu nó là tam giác vuông, kiểm tra xem nó có phải là Vuông Cân không.
+<span class="fc bfc" id="L36" title="All 6 branches covered.">            if (a == b || a == c || b == c) {</span>
+<span class="fc" id="L37">                 return &quot;Tam giac vuong can&quot;;</span>
+            } else {
+<span class="fc" id="L39">                 return &quot;Tam giac vuong&quot;;</span>
+            }
+        }
+        
+        // Kiểm tra Tam giác cân 
+        // Chỉ còn là Tam giác Cân thường
+<span class="fc bfc" id="L45" title="All 6 branches covered.">        if (a == b || a == c || b == c) {</span>
+<span class="fc" id="L46">            return &quot;Tam giac can&quot;;</span>
+        } 
+        
+        // Tam giác thường 
+        // Trường hợp còn lại: Tam giác thường
+<span class="fc" id="L51">        return &quot;Tam giac thuong&quot;;</span>
+    }
+    
+    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

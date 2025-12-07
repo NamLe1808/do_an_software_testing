@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NextDate.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Do_An_SW</a> &gt; <a href="index.source.html" class="el_package">src.do_an_sw</a> &gt; <span class="el_source">NextDate.java</span></div><h1>NextDate.java</h1><pre class="source lang-java linenums">package src.do_an_sw;
+<span class="nc" id="L2">public class NextDate {</span>
+
+    //Ktra năm nhuận
+    private static boolean isLeap(int year) {
+        // Năm nhuận là năm chia hết cho 4, ngoại trừ những năm chia hết cho 100 
+        // nhưng không chia hết cho 400.
+<span class="fc bfc" id="L8" title="All 6 branches covered.">        return (year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0);</span>
+    }
+
+    public static String getNextDate(int day, int month, int year) {
+        
+        // Kiểm tra tính hợp lệ của Phạm vi (Phạm vi Năm: 1582 &lt;= year &lt;= 3000)
+<span class="fc bfc" id="L14" title="All 4 branches covered.">        if (year &lt; 1582 || year &gt; 3000) {</span>
+<span class="fc" id="L15">            return &quot;Nam nam ngoai pham vi (1582 - 3000).&quot;;</span>
+        }
+<span class="fc bfc" id="L17" title="All 4 branches covered.">        if (month &lt; 1 || month &gt; 12) {</span>
+<span class="fc" id="L18">            return &quot;Thang khong hop le (1 - 12).&quot;;</span>
+        }
+<span class="fc bfc" id="L20" title="All 4 branches covered.">        if (day &lt; 1 || day &gt; 31) {</span>
+<span class="fc" id="L21">            return &quot;Ngay khong hop le (1 - 31).&quot;;</span>
+        }
+
+        // Khởi tạo các biến cho ngày kế tiếp
+<span class="fc" id="L25">        int nextDay = day;</span>
+<span class="fc" id="L26">        int nextMonth = month;</span>
+<span class="fc" id="L27">        int nextYear = year;</span>
+        
+        // Xác định số ngày tối đa trong tháng hiện tại
+        int maxDays;
+
+<span class="fc bfc" id="L32" title="All 8 branches covered.">        if (month == 4 || month == 6 || month == 9 || month == 11) {</span>
+<span class="fc" id="L33">            maxDays = 30;</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        } else if (month == 2) {</span>
+            // Tháng 2
+<span class="fc bfc" id="L36" title="All 2 branches covered.">            if (isLeap(year)) {</span>
+<span class="fc" id="L37">                maxDays = 29; // Năm nhuận</span>
+            } else {
+<span class="fc" id="L39">                maxDays = 28; // Năm thường</span>
+            }
+        } else {
+            // Tháng có 31 ngày (Các tháng còn lại)
+<span class="fc" id="L43">            maxDays = 31;</span>
+        }
+
+        // Ktra tính hợp lệ của Ngày so với Tháng
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        if (day &gt; maxDays) {</span>
+<span class="fc" id="L48">            return &quot;Ngay khong hop le &quot; + month + &quot;/&quot; + year + </span>
+                   &quot; (Toi da &quot; + maxDays + &quot; ngay).&quot;;
+        }
+
+        // Ngày Kế Tiếp
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (day &lt; maxDays) {</span>
+            // Ngày thường (Chỉ tăng ngày)
+<span class="fc" id="L55">            nextDay = day + 1;</span>
+        } else {
+            // Ngày cuối tháng
+<span class="fc" id="L58">            nextDay = 1;</span>
+
+<span class="fc bfc" id="L60" title="All 2 branches covered.">            if (month &lt; 12) {</span>
+                // Ngày cuối tháng, chưa phải cuối năm (Tăng tháng)
+<span class="fc" id="L62">                nextMonth = month + 1;</span>
+            } else {
+                // Ngày cuối cùng của năm (31/12)
+<span class="fc" id="L65">                nextMonth = 1;</span>
+                
+                // Giới hạn năm: Đảm bảo không vượt quá 3000
+<span class="fc bfc" id="L68" title="All 2 branches covered.">                if (year &lt; 3000) {</span>
+<span class="fc" id="L69">                    nextYear = year + 1;</span>
+                } else {
+<span class="fc" id="L71">                    return &quot;Khong the tinh ngay ke tiep (Da dat gioi han nam 3000)&quot;;</span>
+                }
+            }
+        }
+
+        // Trả về kết quả
+<span class="fc" id="L77">        return nextDay +&quot;/&quot;+ nextMonth + &quot;/&quot;+ nextYear;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

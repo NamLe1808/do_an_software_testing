@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>NextDateUnitTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">java (Dec 5, 2025 12:15:07 AM)</a> &gt; <a href="../../index.html" class="el_group">Do_An_SW</a> &gt; <a href="../index.html" class="el_bundle">src/test/java</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">NextDateUnitTest.java</span></div><h1>NextDateUnitTest.java</h1><pre class="source lang-java linenums">
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import src.do_an_sw.NextDate;
+
+<span class="fc" id="L7">public class NextDateUnitTest {</span>
+
+    // =========================================================================
+    // I. PHÂN VÙNG TƯƠNG ĐƯƠNG (EQUIVALENCE PARTITIONING - ECP) (10 Tests)
+    // Chia miền dữ liệu thành các lớp hợp lệ và không hợp lệ đại diện.
+    // =========================================================================
+
+    @Test
+    void test01_ECP_Valid_NormalDate() {
+        // Vùng hợp lệ: Ngày giữa tháng, năm thường
+<span class="fc" id="L17">        assertEquals(&quot;16/6/2000&quot;, NextDate.getNextDate(15, 6, 2000));</span>
+<span class="fc" id="L18">    }</span>
+
+    @Test
+    void test02_ECP_Valid_EndOfMonth30() {
+        // Vùng hợp lệ: Cuối tháng 30 ngày
+<span class="fc" id="L23">        assertEquals(&quot;1/5/2025&quot;, NextDate.getNextDate(30, 4, 2025));</span>
+<span class="fc" id="L24">    }</span>
+
+    @Test
+    void test03_ECP_Valid_EndOfMonth31() {
+        // Vùng hợp lệ: Cuối tháng 31 ngày (không phải tháng 12)
+<span class="fc" id="L29">        assertEquals(&quot;1/2/2025&quot;, NextDate.getNextDate(31, 1, 2025));</span>
+<span class="fc" id="L30">    }</span>
+
+    @Test
+    void test04_ECP_Valid_EndOfYear() {
+        // Vùng hợp lệ: Cuối năm
+<span class="fc" id="L35">        assertEquals(&quot;1/1/2026&quot;, NextDate.getNextDate(31, 12, 2025));</span>
+<span class="fc" id="L36">    }</span>
+
+    @Test
+    void test05_ECP_Invalid_YearTooLow() {
+        // Vùng không hợp lệ: Năm &lt; 1582
+<span class="fc" id="L41">        assertEquals(&quot;Nam nam ngoai pham vi (1581 - 3000).&quot;, NextDate.getNextDate(1, 9, 1500));</span>
+<span class="fc" id="L42">    }</span>
+
+    @Test
+    void test06_ECP_Invalid_YearTooHigh() {
+        // Vùng không hợp lệ: Năm &gt; 3000
+<span class="fc" id="L47">        assertEquals(&quot;Nam nam ngoai pham vi (1581 - 3000).&quot;, NextDate.getNextDate(1, 11, 3001));</span>
+<span class="fc" id="L48">    }</span>
+
+    @Test
+    void test07_ECP_Invalid_MonthTooLow() {
+        // Vùng không hợp lệ: Tháng &lt; 1
+<span class="fc" id="L53">        assertEquals(&quot;Thang khong hop le (1 - 12).&quot;, NextDate.getNextDate(1, 0, 2025));</span>
+<span class="fc" id="L54">    }</span>
+
+    @Test
+    void test08_ECP_Invalid_MonthTooHigh() {
+        // Vùng không hợp lệ: Tháng &gt; 12
+<span class="fc" id="L59">        assertEquals(&quot;Thang khong hop le (1 - 12).&quot;, NextDate.getNextDate(1, 13, 2025));</span>
+<span class="fc" id="L60">    }</span>
+
+    @Test
+    void test09_ECP_Invalid_DayTooLow() {
+        // Vùng không hợp lệ: Ngày &lt; 1
+<span class="fc" id="L65">        assertEquals(&quot;Ngay khong hop le (1 - 31).&quot;, NextDate.getNextDate(0, 1, 2025));</span>
+<span class="fc" id="L66">    }</span>
+
+    @Test
+    void test10_ECP_Invalid_DayTooHighGeneric() {
+        // Vùng không hợp lệ: Ngày &gt; 31 (chung)
+<span class="fc" id="L71">        assertEquals(&quot;Ngay khong hop le (1 - 31).&quot;, NextDate.getNextDate(32, 1, 2025));</span>
+<span class="fc" id="L72">    }</span>
+
+    // =========================================================================
+    // II. PHÂN TÍCH GIÁ TRỊ BIÊN (BOUNDARY VALUE ANALYSIS - BVA) (15 Tests)
+    // Kiểm tra tại các điểm biên Min, Min-1, Max, Max+1, JustBelow, JustAbove.
+    // =========================================================================
+
+    @Test
+    void test11_BVA_MinYear() {
+        // Biên dưới năm: 1582
+<span class="fc" id="L82">        assertEquals(&quot;2/1/1582&quot;, NextDate.getNextDate(1, 1, 1582));</span>
+<span class="fc" id="L83">    }</span>
+
+    @Test
+    void test12_BVA_MinYear_Minus1() {
+        // Dưới biên năm: 1581
+<span class="fc" id="L88">        assertEquals(&quot;Nam nam ngoai pham vi (1581 - 3000).&quot;, NextDate.getNextDate(31, 12, 1580));</span>
+<span class="fc" id="L89">    }</span>
+
+    @Test
+    void test13_BVA_MaxYear_BoundaryLimit() {
+        // Biên trên năm: 3000 (Xử lý ngày cuối cùng của năm max)
+        // Code logic: if (year &lt; 3000) nextYear = year + 1 else return Error
+<span class="fc" id="L95">        assertEquals(&quot;Khong the tinh ngay ke tiep (Da dat gioi han nam 3000&quot;, NextDate.getNextDate(31, 12, 3000));</span>
+<span class="fc" id="L96">    }</span>
+
+    @Test
+    void test14_BVA_MaxYear_NormalDay() {
+        // Năm 3000 nhưng chưa phải ngày cuối năm (vẫn tính được)
+<span class="fc" id="L101">        assertEquals(&quot;31/12/3000&quot;, NextDate.getNextDate(30, 12, 3000));</span>
+<span class="fc" id="L102">    }</span>
+
+    @Test
+    void test15_BVA_MaxYear_Plus1() {
+        // Trên biên năm: 3001
+<span class="fc" id="L107">        assertEquals(&quot;Nam nam ngoai pham vi (1581 - 3000).&quot;, NextDate.getNextDate(1, 1, 3001));</span>
+<span class="fc" id="L108">    }</span>
+
+    @Test
+    void test16_BVA_Month_Min() {
+        // Biên tháng: 1
+<span class="fc" id="L113">        assertEquals(&quot;2/1/2025&quot;, NextDate.getNextDate(1, 1, 2025));</span>
+<span class="fc" id="L114">    }</span>
+
+    @Test
+    void test17_BVA_Month_Max() {
+        // Biên tháng: 12
+<span class="fc" id="L119">        assertEquals(&quot;2/12/2025&quot;, NextDate.getNextDate(1, 12, 2025));</span>
+<span class="fc" id="L120">    }</span>
+
+    @Test
+    void test18_BVA_Day_Min() {
+        // Biên ngày: 1
+<span class="fc" id="L125">        assertEquals(&quot;2/1/2025&quot;, NextDate.getNextDate(1, 1, 2025));</span>
+<span class="fc" id="L126">    }</span>
+
+    @Test
+    void test19_BVA_Month30_Boundary() {
+        // Biên ngày của tháng 30 ngày: 30
+<span class="fc" id="L131">        assertEquals(&quot;1/10/2025&quot;, NextDate.getNextDate(30, 9, 2025));</span>
+<span class="fc" id="L132">    }</span>
+
+    @Test
+    void test20_BVA_Month30_Exceed() {
+        // Vượt biên tháng 30 ngày: 31/04
+<span class="fc" id="L137">        assertEquals(&quot;Ngay khong hop le 4/2025 (Toi da 30 ngay).&quot;, NextDate.getNextDate(31, 4, 2025));</span>
+<span class="fc" id="L138">    }</span>
+
+    @Test
+    void test21_BVA_Feb_NonLeap_Boundary() {
+        // Biên tháng 2 năm không nhuận: 28
+<span class="fc" id="L143">        assertEquals(&quot;1/3/2025&quot;, NextDate.getNextDate(28, 2, 2025));</span>
+<span class="fc" id="L144">    }</span>
+
+    @Test
+    void test22_BVA_Feb_NonLeap_Exceed() {
+        // Vượt biên tháng 2 năm không nhuận: 29
+<span class="fc" id="L149">        assertEquals(&quot;Ngay khong hop le 2/2025 (Toi da 28 ngay).&quot;, NextDate.getNextDate(29, 2, 2025));</span>
+<span class="fc" id="L150">    }</span>
+
+    @Test
+    void test23_BVA_Feb_Leap_Boundary() {
+        // Biên tháng 2 năm nhuận: 29
+<span class="fc" id="L155">        assertEquals(&quot;1/3/2024&quot;, NextDate.getNextDate(29, 2, 2024));</span>
+<span class="fc" id="L156">    }</span>
+
+    @Test
+    void test24_BVA_Feb_Leap_Exceed() {
+        // Vượt biên tháng 2 nhuận: 30
+<span class="fc" id="L161">        assertEquals(&quot;Ngay khong hop le 2/2024 (Toi da 29 ngay).&quot;, NextDate.getNextDate(30, 2, 2024));</span>
+<span class="fc" id="L162">    }</span>
+
+    @Test
+    void test25_BVA_JustBeforeEndOfMonth() {
+        // Gần biên: Ngày 29 của tháng 30 ngày
+<span class="fc" id="L167">        assertEquals(&quot;30/11/2025&quot;, NextDate.getNextDate(29, 11, 2025));</span>
+<span class="fc" id="L168">    }</span>
+
+    // =========================================================================
+    // III. BẢNG QUYẾT ĐỊNH (DECISION TABLE) (15 Tests)
+    // Kiểm tra các luật logic phức tạp: Năm nhuận và độ dài tháng.
+    // =========================================================================
+
+    // --- Logic Năm Nhuận ---
+    @Test
+    void test26_DT_Leap_Div400() {
+        // Rule: Chia hết 400 -&gt; Nhuận -&gt; Tháng 2 có 29 ngày
+<span class="fc" id="L179">        assertEquals(&quot;29/2/2000&quot;, NextDate.getNextDate(28, 2, 2000));</span>
+<span class="fc" id="L180">    }</span>
+
+    @Test
+    void test27_DT_Leap_Div4_Not100() {
+        // Rule: Chia hết 4, không chia hết 100 -&gt; Nhuận
+<span class="fc" id="L185">        assertEquals(&quot;29/2/2024&quot;, NextDate.getNextDate(28, 2, 2024));</span>
+<span class="fc" id="L186">    }</span>
+
+    @Test
+    void test28_DT_NonLeap_Div100_Not400() {
+        // Rule: Chia hết 100, không chia hết 400 -&gt; Không nhuận -&gt; T2 có 28 ngày
+<span class="fc" id="L191">        assertEquals(&quot;1/3/1900&quot;, NextDate.getNextDate(28, 2, 1900));</span>
+<span class="fc" id="L192">    }</span>
+
+    @Test
+    void test29_DT_NonLeap_NotDiv4() {
+        // Rule: Không chia hết 4 -&gt; Không nhuận
+<span class="fc" id="L197">        assertEquals(&quot;1/3/2019&quot;, NextDate.getNextDate(28, 2, 2019));</span>
+<span class="fc" id="L198">    }</span>
+
+    // --- Logic Ngày cuối tháng/năm ---
+    @Test
+    void test30_DT_Month30_Day30() {
+        // Tháng 4, 6, 9, 11: Ngày 30 -&gt; Ngày 1 tháng sau
+<span class="fc" id="L204">        assertEquals(&quot;1/7/2025&quot;, NextDate.getNextDate(30, 6, 2025));</span>
+<span class="fc" id="L205">    }</span>
+
+    @Test
+    void test31_DT_Month30_DayLess30() {
+        // Tháng 4, 6, 9, 11: Ngày &lt; 30 -&gt; Ngày + 1
+<span class="fc" id="L210">        assertEquals(&quot;16/11/2025&quot;, NextDate.getNextDate(15, 11, 2025));</span>
+<span class="fc" id="L211">    }</span>
+
+    @Test
+    void test32_DT_Month31_Day31() {
+        // Tháng 1,3,5,7,8,10: Ngày 31 -&gt; Ngày 1 tháng sau
+<span class="fc" id="L216">        assertEquals(&quot;1/2/2025&quot;, NextDate.getNextDate(31, 1, 2025));</span>
+<span class="fc" id="L217">    }</span>
+
+    @Test
+    void test33_DT_Month31_DayLess31() {
+        // Tháng 1,3,5,7,8,10,12: Ngày &lt; 31 -&gt; Ngày + 1
+<span class="fc" id="L222">        assertEquals(&quot;31/10/2025&quot;, NextDate.getNextDate(30, 10, 2025));</span>
+<span class="fc" id="L223">    }</span>
+
+    @Test
+    void test34_DT_EndOfYear_Leap() {
+        // 31/12 năm nhuận -&gt; 1/1 năm sau
+<span class="fc" id="L228">        assertEquals(&quot;1/1/2025&quot;, NextDate.getNextDate(31, 12, 2024));</span>
+<span class="fc" id="L229">    }</span>
+
+    @Test
+    void test35_DT_EndOfYear_NonLeap() {
+        // 31/12 năm thường -&gt; 1/1 năm sau
+<span class="fc" id="L234">        assertEquals(&quot;1/1/2026&quot;, NextDate.getNextDate(31, 12, 2025));</span>
+<span class="fc" id="L235">    }</span>
+
+    // --- Các trường hợp invalid logic ---
+    @Test
+    void test36_DT_Invalid_FebLeap() {
+        // Năm nhuận, ngày 30/2 -&gt; Lỗi
+<span class="fc" id="L241">        assertEquals(&quot;Ngay khong hop le 2/2024 (Toi da 29 ngay).&quot;, NextDate.getNextDate(30, 2, 2024));</span>
+<span class="fc" id="L242">    }</span>
+
+    @Test
+    void test37_DT_Invalid_FebNonLeap() {
+        // Năm thường, ngày 29/2 -&gt; Lỗi
+<span class="fc" id="L247">        assertEquals(&quot;Ngay khong hop le 2/2025 (Toi da 28 ngay).&quot;, NextDate.getNextDate(29, 2, 2025));</span>
+<span class="fc" id="L248">    }</span>
+
+    @Test
+    void test38_DT_Invalid_Month30() {
+        // Tháng 4, ngày 31 -&gt; Lỗi
+<span class="fc" id="L253">        assertEquals(&quot;Ngay khong hop le 4/2025 (Toi da 30 ngay).&quot;, NextDate.getNextDate(31, 4, 2025));</span>
+<span class="fc" id="L254">    }</span>
+
+    @Test
+    void test39_DT_MaxYear_Transition() {
+        // Chuyển giao năm 2999 -&gt; 3000 (Hợp lệ)
+<span class="fc" id="L259">        assertEquals(&quot;1/1/3000&quot;, NextDate.getNextDate(31, 12, 2999));</span>
+<span class="fc" id="L260">    }</span>
+
+    @Test
+    void test40_DT_FebLeap_Day28() {
+        // 28/2 năm nhuận -&gt; 29/2
+<span class="fc" id="L265">        assertEquals(&quot;29/2/2024&quot;, NextDate.getNextDate(28, 2, 2024));</span>
+<span class="fc" id="L266">    }</span>
+
+    // =========================================================================
+    // IV. KIỂM THỬ TỔ HỢP (COMBINATORIAL TESTING - PICT/PAIRWISE) (10 Tests)
+    // Kết hợp ngẫu nhiên các yếu tố: Năm Nhuận/Thường, Loại Tháng, Vị trí Ngày.
+    // =========================================================================
+
+    @Test
+    void test41_Comb_Leap_Month30_StartDay() {
+        // Năm Nhuận + Tháng 30 ngày + Đầu tháng
+<span class="fc" id="L276">        assertEquals(&quot;2/4/2024&quot;, NextDate.getNextDate(1, 4, 2024));</span>
+<span class="fc" id="L277">    }</span>
+
+    @Test
+    void test42_Comb_NonLeap_Month31_MidDay() {
+        // Năm Thường + Tháng 31 ngày + Giữa tháng
+<span class="fc" id="L282">        assertEquals(&quot;16/1/2025&quot;, NextDate.getNextDate(15, 1, 2025));</span>
+<span class="fc" id="L283">    }</span>
+
+    @Test
+    void test43_Comb_Leap_Dec_EndDay() {
+        // Năm Nhuận + Tháng 12 + Cuối tháng
+<span class="fc" id="L288">        assertEquals(&quot;1/1/2001&quot;, NextDate.getNextDate(31, 12, 2000));</span>
+<span class="fc" id="L289">    }</span>
+
+    @Test
+    void test44_Comb_NonLeap_Feb_EndDay() {
+        // Năm Thường + Tháng 2 + Cuối tháng
+<span class="fc" id="L294">        assertEquals(&quot;1/3/2023&quot;, NextDate.getNextDate(28, 2, 2023));</span>
+<span class="fc" id="L295">    }</span>
+
+    @Test
+    void test45_Comb_Leap_Feb_MidDay() {
+        // Năm Nhuận + Tháng 2 + Giữa tháng
+<span class="fc" id="L300">        assertEquals(&quot;16/2/2024&quot;, NextDate.getNextDate(15, 2, 2024));</span>
+<span class="fc" id="L301">    }</span>
+
+    @Test
+    void test46_Comb_NonLeap_Month30_EndDay() {
+        // Năm Thường + Tháng 30 ngày + Cuối tháng
+<span class="fc" id="L306">        assertEquals(&quot;1/12/2023&quot;, NextDate.getNextDate(30, 11, 2023));</span>
+<span class="fc" id="L307">    }</span>
+
+    @Test
+    void test47_Comb_MinYear_Jan_StartDay() {
+        // Năm Min + Tháng 1 + Ngày 1
+<span class="fc" id="L312">        assertEquals(&quot;2/1/1582&quot;, NextDate.getNextDate(1, 1, 1582));</span>
+<span class="fc" id="L313">    }</span>
+
+    @Test
+    void test48_Comb_MaxYear_Dec_BeforeEnd() {
+        // Năm Max + Tháng 12 + Ngày áp chót
+<span class="fc" id="L318">        assertEquals(&quot;31/12/3000&quot;, NextDate.getNextDate(30, 12, 3000));</span>
+<span class="fc" id="L319">    }</span>
+
+    @Test
+    void test49_Comb_Random_FarFuture() {
+        // Một ngày ngẫu nhiên xa trong tương lai
+<span class="fc" id="L324">        assertEquals(&quot;21/2/2500&quot;, NextDate.getNextDate(20, 2, 2500));</span>
+<span class="fc" id="L325">    }</span>
+
+    @Test
+    void test50_Comb_Random_LeapYear_Aug() {
+        // Một ngày ngẫu nhiên tháng 8 năm nhuận
+<span class="fc" id="L330">        assertEquals(&quot;31/8/2024&quot;, NextDate.getNextDate(30, 8, 2024));</span>
+<span class="fc" id="L331">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span>java (Dec 5, 2025 12:15:07 AM)</div></body></html>

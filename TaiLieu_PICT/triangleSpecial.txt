@@ -1,0 +1,4 @@
+#Các số tạo ra Vuông (3-4-5) và Vuông Cân (1-1-sqrt2)
+CanhA: 3, 4, 5, 1.414214
+CanhB: 3, 4, 5, 1.414214
+CanhC: 3, 4, 5, 1.414214

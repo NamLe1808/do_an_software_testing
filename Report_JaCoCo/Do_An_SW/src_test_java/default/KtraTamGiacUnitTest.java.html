@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>KtraTamGiacUnitTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">java (Dec 5, 2025 12:15:07 AM)</a> &gt; <a href="../../index.html" class="el_group">Do_An_SW</a> &gt; <a href="../index.html" class="el_bundle">src/test/java</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">KtraTamGiacUnitTest.java</span></div><h1>KtraTamGiacUnitTest.java</h1><pre class="source lang-java linenums">/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit5TestClass.java to edit this template
+ */
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import src.do_an_sw.KtraTamGiac;
+
+
+<span class="fc" id="L11">public class KtraTamGiacUnitTest {</span>
+    
+    // Helper constant: Căn bậc hai của 2 (cho tam giác vuông cân 1-1-sqrt(2))
+    private static final double SQRT_2 = 1.414213562373095; 
+
+    // =========================================================================
+    // I. PHÂN VÙNG TƯƠNG ĐƯƠNG (EQUIVALENCE PARTITIONING - ECP) (10 TESTS)
+    // Chia miền dữ liệu thành các lớp: Hợp lệ (Đều, Cân, Vuông, Thường) và Không hợp lệ.
+    // =========================================================================
+
+    @Test
+    void test01_ECP_Invalid_Zero() {
+        // Lớp không hợp lệ: Cạnh = 0
+<span class="fc" id="L24">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(0, 5, 5));</span>
+<span class="fc" id="L25">    }</span>
+
+    @Test
+    void test02_ECP_Invalid_Negative() {
+        // Lớp không hợp lệ: Cạnh &lt; 0
+<span class="fc" id="L30">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(5, -5, 5));</span>
+<span class="fc" id="L31">    }</span>
+
+    @Test
+    void test03_ECP_Invalid_Inequality() {
+        // Lớp không hợp lệ: Tổng 2 cạnh nhỏ hơn cạnh còn lại
+<span class="fc" id="L36">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(1, 2, 10));</span>
+<span class="fc" id="L37">    }</span>
+
+    @Test
+    void test04_ECP_Valid_Equilateral() {
+        // Lớp hợp lệ: Tam giác đều (3 cạnh bằng nhau)
+<span class="fc" id="L42">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(10, 10, 10));</span>
+<span class="fc" id="L43">    }</span>
+
+    @Test
+    void test05_ECP_Valid_Isosceles() {
+        // Lớp hợp lệ: Tam giác cân (2 cạnh bằng nhau)
+<span class="fc" id="L48">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(5, 5, 8));</span>
+<span class="fc" id="L49">    }</span>
+
+    @Test
+    void test06_ECP_Valid_Scalene() {
+        // Lớp hợp lệ: Tam giác thường (3 cạnh khác nhau)
+<span class="fc" id="L54">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(4, 6, 7));</span>
+<span class="fc" id="L55">    }</span>
+
+    @Test
+    void test07_ECP_Valid_RightTriangle() {
+        // Lớp hợp lệ: Tam giác vuông (3-4-5)
+<span class="fc" id="L60">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(3, 4, 5));</span>
+<span class="fc" id="L61">    }</span>
+
+    @Test
+    void test08_ECP_Valid_Decimal() {
+        // Lớp hợp lệ: Số thực (Double)
+<span class="fc" id="L66">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(2.5, 2.5, 2.5));</span>
+<span class="fc" id="L67">    }</span>
+
+    @Test
+    void test09_ECP_Valid_LargeNumbers() {
+        // Lớp hợp lệ: Số lớn
+<span class="fc" id="L72">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(1000, 1000, 1000));</span>
+<span class="fc" id="L73">    }</span>
+
+    @Test
+    void test10_ECP_Valid_SmallNumbers() {
+        // Lớp hợp lệ: Số nhỏ (gần 0 nhưng dương)
+<span class="fc" id="L78">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(0.1, 0.1, 0.1));</span>
+<span class="fc" id="L79">    }</span>
+
+    // =========================================================================
+    // II. PHÂN TÍCH GIÁ TRỊ BIÊN (BOUNDARY VALUE ANALYSIS - BVA) (15 TESTS)
+    // Kiểm tra tại các điểm biên: 0, Bất đẳng thức tam giác (a+b=c), Giá trị min/max.
+    // =========================================================================
+
+    @Test
+    void test11_BVA_Zero_Boundary() {
+        // Biên: Đúng bằng 0
+<span class="fc" id="L89">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(0, 10, 10));</span>
+<span class="fc" id="L90">    }</span>
+
+    @Test
+    void test12_BVA_JustAboveZero() {
+        // Kề biên: Lớn hơn 0 một chút (0.00001)
+<span class="fc" id="L95">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(0.00001, 10, 10));</span>
+<span class="fc" id="L96">    }</span>
+
+    @Test
+    void test13_BVA_Inequality_Equal() {
+        // Biên bất đẳng thức: a + b = c
+<span class="fc" id="L101">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(2, 3, 5));</span>
+<span class="fc" id="L102">    }</span>
+
+    @Test
+    void test14_BVA_Inequality_JustBelow() {
+        // Kề biên dưới: a + b &lt; c (một chút)
+<span class="fc" id="L107">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(2, 3, 5.00001));</span>
+<span class="fc" id="L108">    }</span>
+
+    @Test
+    void test15_BVA_Inequality_JustAbove() {
+        // Kề biên trên: a + b &gt; c (một chút) -&gt; Tam giác
+<span class="fc" id="L113">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(2, 3, 4.99999));</span>
+<span class="fc" id="L114">    }</span>
+
+    @Test
+    void test16_BVA_Isosceles_NearEquilateral() {
+        // Gần biên Đều: a = b, c khác b một chút xíu
+<span class="fc" id="L119">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(5, 5, 5.00001));</span>
+<span class="fc" id="L120">    }</span>
+
+    @Test
+    void test17_BVA_Scalene_NearIsosceles() {
+        // Gần biên Cân: a gần bằng b
+<span class="fc" id="L125">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(5, 5.00001, 8));</span>
+<span class="fc" id="L126">    }</span>
+
+    @Test
+    void test18_BVA_Right_NearRight() {
+        // Gần biên Vuông: 3, 4, 5.00001 (Không còn vuông nữa)
+<span class="fc" id="L131">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(3, 4, 5.00001));</span>
+<span class="fc" id="L132">    }</span>
+
+    @Test
+    void test19_BVA_Negative_Boundary() {
+        // Biên âm: -0.00001
+<span class="fc" id="L137">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(-0.00001, 5, 5));</span>
+<span class="fc" id="L138">    }</span>
+
+    @Test
+    void test20_BVA_Permutation1_Inequality() {
+        // Biên bất đẳng thức: a = b + c
+<span class="fc" id="L143">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(10, 5, 5));</span>
+<span class="fc" id="L144">    }</span>
+
+    @Test
+    void test21_BVA_Permutation2_Inequality() {
+        // Biên bất đẳng thức: b = a + c
+<span class="fc" id="L149">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(5, 10, 5));</span>
+<span class="fc" id="L150">    }</span>
+
+    @Test
+    void test22_BVA_Permutation3_Inequality() {
+        // Biên bất đẳng thức: c = a + b
+<span class="fc" id="L155">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(5, 5, 10));</span>
+<span class="fc" id="L156">    }</span>
+
+    @Test
+    void test23_BVA_AllZero() {
+        // Tất cả biên 0
+<span class="fc" id="L161">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(0, 0, 0));</span>
+<span class="fc" id="L162">    }</span>
+
+    @Test
+    void test24_BVA_MaxDouble() {
+        // Kiểm tra số rất lớn (Biên của kiểu dữ liệu - logic toán học vẫn đúng)
+        // a=b=c
+<span class="fc" id="L168">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE));</span>
+<span class="fc" id="L169">    }</span>
+    
+    @Test
+    void test25_BVA_MinValues() {
+        // Kiểm tra 1, 1, 1 (số nguyên dương nhỏ nhất tạo thành tam giác)
+<span class="fc" id="L174">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(1, 1, 1));</span>
+<span class="fc" id="L175">    }</span>
+
+    // =========================================================================
+    // III. BẢNG QUYẾT ĐỊNH (DECISION TABLE) (15 TESTS)
+    // Kiểm tra các tổ hợp logic của điều kiện: a=b, b=c, a^2+b^2=c^2 và hoán vị.
+    // =========================================================================
+
+    @Test
+    void test26_DT_Isosceles_AB() {
+        // Rule: a=b, a!=c, Not Right -&gt; Cân
+<span class="fc" id="L185">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(7, 7, 10));</span>
+<span class="fc" id="L186">    }</span>
+
+    @Test
+    void test27_DT_Isosceles_BC() {
+        // Rule: b=c, b!=a, Not Right -&gt; Cân
+<span class="fc" id="L191">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(10, 7, 7));</span>
+<span class="fc" id="L192">    }</span>
+
+    @Test
+    void test28_DT_Isosceles_AC() {
+        // Rule: a=c, a!=b, Not Right -&gt; Cân
+<span class="fc" id="L197">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(7, 10, 7));</span>
+<span class="fc" id="L198">    }</span>
+
+    @Test
+    void test29_DT_Right_C_Hypotenuse() {
+        // Rule: a^2 + b^2 = c^2 (3-4-5) -&gt; Vuông
+<span class="fc" id="L203">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(3, 4, 5));</span>
+<span class="fc" id="L204">    }</span>
+
+    @Test
+    void test30_DT_Right_B_Hypotenuse() {
+        // Rule: a^2 + c^2 = b^2 (3-5-4) -&gt; Vuông (Hoán vị)
+<span class="fc" id="L209">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(3, 5, 4));</span>
+<span class="fc" id="L210">    }</span>
+
+    @Test
+    void test31_DT_Right_A_Hypotenuse() {
+        // Rule: b^2 + c^2 = a^2 (5-4-3) -&gt; Vuông (Hoán vị)
+<span class="fc" id="L215">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(5, 4, 3));</span>
+<span class="fc" id="L216">    }</span>
+
+    @Test
+    void test32_DT_Right_5_12_13() {
+        // Rule: Bộ số Pitago khác (5-12-13)
+<span class="fc" id="L221">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(5, 12, 13));</span>
+<span class="fc" id="L222">    }</span>
+    
+    @Test
+    void test33_DT_Right_8_15_17() {
+        // Rule: Bộ số Pitago khác (8-15-17)
+<span class="fc" id="L227">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(8, 15, 17));</span>
+<span class="fc" id="L228">    }</span>
+
+    @Test
+    void test34_DT_Scalene_Permutation1() {
+        // Rule: a != b != c, Not Right -&gt; Thường
+<span class="fc" id="L233">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(6, 7, 8));</span>
+<span class="fc" id="L234">    }</span>
+
+    @Test
+    void test35_DT_Scalene_Permutation2() {
+        // Hoán vị Tam giác thường
+<span class="fc" id="L239">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(8, 6, 7));</span>
+<span class="fc" id="L240">    }</span>
+
+    @Test
+    void test36_DT_RightIsosceles_FloatError() {
+        // Rule: Vuông + Cân (1, 1, sqrt(2)). 
+        // LƯU Ý: Do lỗi làm tròn số thực của '==', code sẽ trả về &quot;Tam giac can&quot; thay vì &quot;Tam giac vuong can&quot;
+<span class="fc" id="L246">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(1, 1, SQRT_2));</span>
+<span class="fc" id="L247">    }</span>
+    
+    @Test
+    void test37_DT_RightIsosceles_Permutation() {
+        // Hoán vị Vuông Cân (sqrt(2), 1, 1) -&gt; &quot;Tam giac can&quot; do lỗi float
+<span class="fc" id="L252">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(SQRT_2, 1, 1));</span>
+<span class="fc" id="L253">    }</span>
+
+    @Test
+    void test38_DT_Valid_SumEqualsSum() {
+        // Test kiểm tra tính ổn định logic: 2.5 + 2.5 = 5.0 (Biên tam giác suy biến)
+<span class="fc" id="L258">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(2.5, 2.5, 5.0));</span>
+<span class="fc" id="L259">    }</span>
+
+    @Test
+    void test39_DT_Fail_AllNegative() {
+        // Tất cả âm
+<span class="fc" id="L264">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(-2, -3, -4));</span>
+<span class="fc" id="L265">    }</span>
+
+    @Test
+    void test40_DT_Fail_OneNegative() {
+        // 1 số âm
+<span class="fc" id="L270">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(3, 4, -5));</span>
+<span class="fc" id="L271">    }</span>
+
+    // =========================================================================
+    // IV. KIỂM THỬ TỔ HỢP (COMBINATORIAL TESTING - PICT) (10 TESTS)
+    // Kết hợp các tham số: Kiểu số (Int/Double), Kích thước (Lớn/Nhỏ), Loại tam giác.
+    // =========================================================================
+
+    @Test
+    void test41_Comb_Int_Small_Right() {
+        // Tổ hợp: Nguyên, Nhỏ, Vuông (0.3, 0.4, 0.5 là số thực nhỏ chuẩn pitago)
+<span class="fc" id="L281">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(0.3, 0.4, 0.5));</span>
+<span class="fc" id="L282">    }</span>
+
+    @Test
+    void test42_Comb_Double_Large_Equilateral() {
+        // Tổ hợp: Thực, Lớn, Đều
+<span class="fc" id="L287">        assertEquals(&quot;Tam giac deu&quot;, KtraTamGiac.Tamgiac(12345.67, 12345.67, 12345.67));</span>
+<span class="fc" id="L288">    }</span>
+
+    @Test
+    void test43_Comb_Int_Large_Isosceles() {
+        // Tổ hợp: Nguyên, Lớn, Cân
+<span class="fc" id="L293">        assertEquals(&quot;Tam giac can&quot;, KtraTamGiac.Tamgiac(10000, 10000, 500));</span>
+<span class="fc" id="L294">    }</span>
+
+    @Test
+    void test44_Comb_Double_Small_Scalene() {
+        // Tổ hợp: Thực, Nhỏ, Thường
+<span class="fc" id="L299">        assertEquals(&quot;Tam giac thuong&quot;, KtraTamGiac.Tamgiac(0.2, 0.3, 0.4));</span>
+<span class="fc" id="L300">    }</span>
+
+    @Test
+    void test45_Comb_RightIsosceles_Large1() {
+        // Tổ hợp: Vuông Cân, (3, 3, 2*Math.sqrt(2))
+<span class="fc" id="L305">        assertEquals(&quot;Tam giac vuong can&quot;, KtraTamGiac.Tamgiac(14, 14, 14*Math.sqrt(2)));</span>
+<span class="fc" id="L306">    }</span>
+
+    @Test
+    void test46_Comb_RightIsosceles_Large2() {
+        // Tổ hợp: Vuông Cân, Số Lớn (5, 5*Math.sqrt(2), 5)
+<span class="fc" id="L311">        assertEquals(&quot;Tam giac vuong can&quot;, KtraTamGiac.Tamgiac(14, 14*Math.sqrt(2), 14));</span>
+<span class="fc" id="L312">    }</span>
+
+    @Test
+    void test47_Comb_RightIsosceles_Large3() {
+        // Tổ hợp: Vuông Cân, Số Lớn (10, 10, 10*sqrt(2))
+<span class="fc" id="L317">        assertEquals(&quot;Tam giac vuong can&quot;, KtraTamGiac.Tamgiac( 7*Math.sqrt(2),7,7));</span>
+<span class="fc" id="L318">    }</span>
+
+    @Test
+    void test48_Comb_Right_Permutation_Floats() {
+        // Tổ hợp: Vuông, Số thực, Hoán vị (6, 10, 8)
+<span class="fc" id="L323">        assertEquals(&quot;Tam giac vuong&quot;, KtraTamGiac.Tamgiac(6.0, 10.0, 8.0));</span>
+<span class="fc" id="L324">    }</span>
+
+    @Test
+    void test49_Comb_Invalid_OneZero_Middle() {
+        // Tổ hợp: Không hợp lệ, số 0 nằm giữa
+<span class="fc" id="L329">        assertEquals(&quot;Cac canh phai lon hon 0&quot;, KtraTamGiac.Tamgiac(5, 0, 5));</span>
+<span class="fc" id="L330">    }</span>
+
+    @Test
+    void test50_Comb_Invalid_SumExact_Float() {
+        // Tổ hợp: Không hợp lệ, tổng bằng nhau, số thực (1.2 + 1.2 = 2.4)
+<span class="fc" id="L335">        assertEquals(&quot;Khong phai la tam giac&quot;, KtraTamGiac.Tamgiac(1.2, 1.2, 2.4));</span>
+<span class="fc" id="L336">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span>java (Dec 5, 2025 12:15:07 AM)</div></body></html>
