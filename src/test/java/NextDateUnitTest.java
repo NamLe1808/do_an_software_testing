@@ -1,5 +1,4 @@
 
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -13,7 +12,6 @@ public class NextDateUnitTest {
     // I. PHÂN VÙNG TƯƠNG ĐƯƠNG (EQUIVALENCE PARTITIONING - ECP) (10 Tests)
     // Chia miền dữ liệu thành các lớp hợp lệ và không hợp lệ đại diện.
     // =========================================================================
-
     @Test
     void test01_ECP_Valid_NormalDate() {
         // Vùng hợp lệ: Ngày giữa tháng, năm thường
@@ -78,7 +76,6 @@ public class NextDateUnitTest {
     // II. PHÂN TÍCH GIÁ TRỊ BIÊN (BOUNDARY VALUE ANALYSIS - BVA) (15 Tests)
     // Kiểm tra tại các điểm biên Min, Min-1, Max, Max+1, JustBelow, JustAbove.
     // =========================================================================
-
     @Test
     void test11_BVA_MinYear() {
         // Biên dưới năm: 1582
@@ -174,7 +171,6 @@ public class NextDateUnitTest {
     // III. BẢNG QUYẾT ĐỊNH (DECISION TABLE) (15 Tests)
     // Kiểm tra các luật logic phức tạp: Năm nhuận và độ dài tháng.
     // =========================================================================
-
     // --- Logic Năm Nhuận ---
     @Test
     void test26_DT_Leap_Div400() {
@@ -268,21 +264,29 @@ public class NextDateUnitTest {
         assertEquals("29/2/2024", NextDate.getNextDate(28, 2, 2024));
     }
 
-   
-@ParameterizedTest(name = "PICT Case {index}: {0}/{1}/{2} -> Expect: {3}")
-@CsvSource({
-    // Dưới đây là ví dụ các dòng do PICT sinh ra (Bạn hãy thay thế bằng kết quả chạy tool thực tế của bạn)
-    // Format: "Day, Month, Year, ExpectedResult"
-    
-    "29, 2,  2024, 1/3/2024",   // Năm nhuận, cuối tháng 2
-    "28, 2,  2025, 1/3/2025",   // Năm thường, cuối tháng 2
-    "30, 4,  2024, 1/5/2024",   // Cuối tháng 30 ngày
-    "31, 12, 2025, 1/1/2026",   // Cuối năm thường
-    "1,  2,  2025, 2/2/2025",   // Đầu tháng
-    "15, 4,  2024, 16/4/2024",  // Giữa tháng
-    "30, 12, 2024, 31/12/2024", // Gần cuối năm
-    "28, 2,  2024, 29/2/2024",  // 28/2 năm nhuận -> vẫn còn ngày 29
-    "29, 4,  2025, 30/4/2025",  // Gần cuối tháng 30 ngày
+    @ParameterizedTest(name = "PICT Case {index}: {0}/{1}/{2} -> Expect: {3}")
+    @CsvSource({
+        // Dưới đây là ví dụ các dòng do PICT sinh ra (Bạn hãy thay thế bằng kết quả chạy tool thực tế của bạn)
+        // Format: "Day, Month, Year, ExpectedResult"
+        
+        "30, 4, 2024, 1/5/2024",
+        "1, 2, 2024, 2/2/2024",
+        "29, 2, 2024, 1/3/2024",
+        "28, 2, 2025, 1/3/2025",
+        "1, 12, 2025, 2/12/2025",
+        "15, 12, 2024, 16/12/2024",
+        "1, 4, 2025, 2/4/2025",
+        "29, 12, 2025, 30/12/2025",
+        "15, 4, 2025, 16/4/2025",
+        "31, 12, 2024, 1/1/2025",
+        "15, 2, 2024, 16/2/2024",
+        "28, 4, 2024, 29/4/2024",
+        "29, 4, 2024, 30/4/2024",
+        "30, 12, 2025, 31/12/2025",
+        "31, 12, 2025, 1/1/2026",
+        "28, 12, 2025, 29/12/2025",
+
+
     
     // ... Hãy copy thêm các dòng từ file Excel PICT của bạn vào đây ...
 })

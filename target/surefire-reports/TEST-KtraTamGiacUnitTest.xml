@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="KtraTamGiacUnitTest" time="0.338" tests="87" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="KtraTamGiacUnitTest" time="0.203" tests="87" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="22"/>
     <property name="sun.cpu.isalist" value="amd64"/>
     <property name="sun.jnu.encoding" value="Cp1258"/>
-    <property name="java.class.path" value="C:\Users\ADMIN\Downloads\Do_An_SW (1)\target\test-classes;C:\Users\ADMIN\Downloads\Do_An_SW (1)\target\classes;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\ADMIN\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
+    <property name="java.class.path" value="C:\Users\ADMIN\Downloads\Do_An_SW\target\test-classes;C:\Users\ADMIN\Downloads\Do_An_SW\target\classes;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\ADMIN\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
     <property name="java.vm.vendor" value="Oracle Corporation"/>
     <property name="sun.arch.data.model" value="64"/>
     <property name="user.variant" value=""/>
@@ -15,9 +15,9 @@
     <property name="user.country" value="US"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-22\bin"/>
-    <property name="sun.java.command" value="C:\Users\ADMIN\AppData\Local\Temp\surefire16498718380858185612\surefirebooter-20251207201538831_3.jar C:\Users\ADMIN\AppData\Local\Temp\surefire16498718380858185612 2025-12-07T20-15-38_701-jvmRun1 surefire-20251207201538831_1tmp surefire_0-20251207201538831_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\ADMIN\AppData\Local\Temp\surefire195645817655168626\surefirebooter-20251209012541189_3.jar C:\Users\ADMIN\AppData\Local\Temp\surefire195645817655168626 2025-12-09T01-25-41_079-jvmRun1 surefire-20251209012541189_1tmp surefire_0-20251209012541189_2tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="surefire.test.class.path" value="C:\Users\ADMIN\Downloads\Do_An_SW (1)\target\test-classes;C:\Users\ADMIN\Downloads\Do_An_SW (1)\target\classes;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\ADMIN\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
+    <property name="surefire.test.class.path" value="C:\Users\ADMIN\Downloads\Do_An_SW\target\test-classes;C:\Users\ADMIN\Downloads\Do_An_SW\target\classes;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\ADMIN\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="C:\Users\ADMIN"/>
     <property name="user.language" value="en"/>
@@ -25,12 +25,12 @@
     <property name="java.version.date" value="2024-07-16"/>
     <property name="java.home" value="C:\Program Files\Java\jdk-22"/>
     <property name="file.separator" value="\"/>
-    <property name="basedir" value="C:\Users\ADMIN\Downloads\Do_An_SW (1)"/>
+    <property name="basedir" value="C:\Users\ADMIN\Downloads\Do_An_SW"/>
     <property name="java.vm.compressedOopsMode" value="32-bit"/>
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\ADMIN\AppData\Local\Temp\surefire16498718380858185612\surefirebooter-20251207201538831_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\ADMIN\AppData\Local\Temp\surefire195645817655168626\surefirebooter-20251209012541189_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="22.0.2+9-70"/>
@@ -46,7 +46,7 @@
     <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
     <property name="java.io.tmpdir" value="C:\Users\ADMIN\AppData\Local\Temp\"/>
     <property name="java.version" value="22.0.2"/>
-    <property name="user.dir" value="C:\Users\ADMIN\Downloads\Do_An_SW (1)"/>
+    <property name="user.dir" value="C:\Users\ADMIN\Downloads\Do_An_SW"/>
     <property name="os.arch" value="amd64"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
@@ -59,91 +59,91 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="66.0"/>
   </properties>
-  <testcase name="test30_DT_Right_B_Hypotenuse" classname="KtraTamGiacUnitTest" time="0.032"/>
+  <testcase name="test30_DT_Right_B_Hypotenuse" classname="KtraTamGiacUnitTest" time="0.02"/>
   <testcase name="test20_BVA_Permutation1_Inequality" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test34_DT_Scalene_Permutation1" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test43_Comb_RightIsosceles_Large3" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test42_Comb_RightIsosceles_Large2" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test37_DT_RightIsosceles_Permutation" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test17_BVA_Scalene_NearIsosceles" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test17_BVA_Scalene_NearIsosceles" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test41_Comb_RightIsosceles_Large1" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test03_ECP_Invalid_Inequality" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test03_ECP_Invalid_Inequality" classname="KtraTamGiacUnitTest" time="0.002"/>
   <testcase name="test21_BVA_Permutation2_Inequality" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test10_ECP_Valid_SmallNumbers" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test10_ECP_Valid_SmallNumbers" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test14_BVA_Inequality_JustBelow" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test15_BVA_Inequality_JustAbove" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test31_DT_Right_A_Hypotenuse" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test28_DT_Isosceles_AC" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test31_DT_Right_A_Hypotenuse" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test28_DT_Isosceles_AC" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test24_BVA_MaxDouble" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test32_DT_Right_5_12_13" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test16_BVA_Isosceles_NearEquilateral" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test16_BVA_Isosceles_NearEquilateral" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test36_DT_RightIsosceles_FloatError" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test08_ECP_Valid_Decimal" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test39_DT_Fail_AllNegative" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test22_BVA_Permutation3_Inequality" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test39_DT_Fail_AllNegative" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test22_BVA_Permutation3_Inequality" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test01_ECP_Invalid_Zero" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test40_DT_Fail_OneNegative" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test38_DT_Valid_SumEqualsSum" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test35_DT_Scalene_Permutation2" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test11_BVA_Zero_Boundary" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test18_BVA_Right_NearRight" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test02_ECP_Invalid_Negative" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test26_DT_Isosceles_AB" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test11_BVA_Zero_Boundary" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test18_BVA_Right_NearRight" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test02_ECP_Invalid_Negative" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test26_DT_Isosceles_AB" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test29_DT_Right_C_Hypotenuse" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test33_DT_Right_8_15_17" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test23_BVA_AllZero" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[1]" classname="KtraTamGiacUnitTest" time="0.03"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[2]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[3]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[4]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[5]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[1]" classname="KtraTamGiacUnitTest" time="0.024"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[2]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[3]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[4]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[5]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[6]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[7]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[7]" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[8]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[9]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[10]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[11]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[12]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[9]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[10]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[11]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[12]" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[13]" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[14]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[15]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[16]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[17]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[15]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[16]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[17]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[18]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[19]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[20]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[21]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[22]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[19]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[20]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[21]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[22]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[23]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[24]" classname="KtraTamGiacUnitTest" time="0.005"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[25]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[24]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[25]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[26]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[27]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[28]" classname="KtraTamGiacUnitTest" time="0.002"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[29]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[30]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[27]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[28]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[29]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[30]" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[31]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[32]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[33]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[32]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[33]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[34]" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[35]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[36]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[37]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[38]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[39]" classname="KtraTamGiacUnitTest" time="0.01"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[38]" classname="KtraTamGiacUnitTest" time="0.002"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[39]" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[40]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[41]" classname="KtraTamGiacUnitTest" time="0.003"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[42]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[41]" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[42]" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test_PICT_Combined_Cases(double, double, double, String)[43]" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[44]" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test06_ECP_Valid_Scalene" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test04_ECP_Valid_Equilateral" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test09_ECP_Valid_LargeNumbers" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test07_ECP_Valid_RightTriangle" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test05_ECP_Valid_Isosceles" classname="KtraTamGiacUnitTest" time="0.001"/>
-  <testcase name="test13_BVA_Inequality_Equal" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test_PICT_Combined_Cases(double, double, double, String)[44]" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test06_ECP_Valid_Scalene" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test04_ECP_Valid_Equilateral" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test09_ECP_Valid_LargeNumbers" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test07_ECP_Valid_RightTriangle" classname="KtraTamGiacUnitTest" time="0.001"/>
+  <testcase name="test05_ECP_Valid_Isosceles" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test13_BVA_Inequality_Equal" classname="KtraTamGiacUnitTest" time="0.002"/>
   <testcase name="test12_BVA_JustAboveZero" classname="KtraTamGiacUnitTest" time="0.0"/>
   <testcase name="test19_BVA_Negative_Boundary" classname="KtraTamGiacUnitTest" time="0.001"/>
   <testcase name="test27_DT_Isosceles_BC" classname="KtraTamGiacUnitTest" time="0.0"/>
-  <testcase name="test25_BVA_MinValues" classname="KtraTamGiacUnitTest" time="0.0"/>
+  <testcase name="test25_BVA_MinValues" classname="KtraTamGiacUnitTest" time="0.001"/>
 </testsuite>
