@@ -12,13 +12,13 @@ public class NextDate {
         
         // Kiểm tra tính hợp lệ của Phạm vi (Phạm vi Năm: 1582 <= year <= 3000)
         if (year < 1582 || year > 3000) {
-            return "Nam nam ngoai pham vi (1582 - 3000).";
+            return "Year out of valid range (1582 - 3000).";
         }
         if (month < 1 || month > 12) {
-            return "Thang khong hop le (1 - 12).";
+            return "Invalid Month (1 - 12).";
         }
         if (day < 1 || day > 31) {
-            return "Ngay khong hop le (1 - 31).";
+            return "Invalid Day (1 - 31).";
         }
 
         // Khởi tạo các biến cho ngày kế tiếp
@@ -45,8 +45,8 @@ public class NextDate {
 
         // Ktra tính hợp lệ của Ngày so với Tháng
         if (day > maxDays) {
-            return "Ngay khong hop le " + month + "/" + year + 
-                   " (Toi da " + maxDays + " ngay).";
+            return "Invalid date " + month + "/" + year + 
+                   " (Max " + maxDays + " day).";
         }
 
         // Ngày Kế Tiếp
@@ -68,7 +68,7 @@ public class NextDate {
                 if (year < 3000) {
                     nextYear = year + 1;
                 } else {
-                    return "Khong the tinh ngay ke tiep (Da dat gioi han nam 3000)";
+                    return "Cannot calculate next date (Year limit 3000 reached).";
                 }
             }
         }

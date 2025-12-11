@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="NextDateUnitTest" time="0.058" tests="56" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="NextDateUnitTest" time="0.183" tests="56" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="22"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,8 +15,9 @@
     <property name="user.country" value="US"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-22\bin"/>
-    <property name="sun.java.command" value="C:\Users\ADMIN\AppData\Local\Temp\surefire195645817655168626\surefirebooter-20251209012541189_3.jar C:\Users\ADMIN\AppData\Local\Temp\surefire195645817655168626 2025-12-09T01-25-41_079-jvmRun1 surefire-20251209012541189_1tmp surefire_0-20251209012541189_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\ADMIN\AppData\Local\Temp\surefire822756905581324252\surefirebooter-20251211040104289_3.jar C:\Users\ADMIN\AppData\Local\Temp\surefire822756905581324252 2025-12-11T04-01-04_203-jvmRun1 surefire-20251211040104289_1tmp surefire_0-20251211040104289_2tmp"/>
     <property name="jdk.debug" value="release"/>
+    <property name="test" value="NextDateUnitTest"/>
     <property name="surefire.test.class.path" value="C:\Users\ADMIN\Downloads\Do_An_SW\target\test-classes;C:\Users\ADMIN\Downloads\Do_An_SW\target\classes;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.3\junit-jupiter-api-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-commons\1.10.3\junit-platform-commons-1.10.3.jar;C:\Users\ADMIN\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.3\junit-jupiter-params-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.3\junit-jupiter-engine-5.10.3.jar;C:\Users\ADMIN\.m2\repository\org\junit\platform\junit-platform-engine\1.10.3\junit-platform-engine-1.10.3.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="C:\Users\ADMIN"/>
@@ -30,7 +31,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\ADMIN\AppData\Local\Temp\surefire195645817655168626\surefirebooter-20251209012541189_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\ADMIN\AppData\Local\Temp\surefire822756905581324252\surefirebooter-20251211040104289_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="22.0.2+9-70"/>
@@ -59,60 +60,60 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="66.0"/>
   </properties>
-  <testcase name="test40_DT_FebLeap_Day28" classname="NextDateUnitTest" time="0.007"/>
-  <testcase name="test04_ECP_Valid_EndOfYear" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test30_DT_Month30_Day30" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test23_BVA_Feb_Leap_Boundary" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test40_DT_FebLeap_Day28" classname="NextDateUnitTest" time="0.029"/>
+  <testcase name="test04_ECP_Valid_EndOfYear" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test30_DT_Month30_Day30" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test23_BVA_Feb_Leap_Boundary" classname="NextDateUnitTest" time="0.002"/>
   <testcase name="test18_BVA_Day_Min" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test01_ECP_Valid_NormalDate" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test16_BVA_Month_Min" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test13_BVA_MaxYear_BoundaryLimit" classname="NextDateUnitTest" time="0.002"/>
-  <testcase name="test06_ECP_Invalid_YearTooHigh" classname="NextDateUnitTest" time="0.001"/>
-  <testcase name="test26_DT_Leap_Div400" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test13_BVA_MaxYear_BoundaryLimit" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test06_ECP_Invalid_YearTooHigh" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test26_DT_Leap_Div400" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test39_DT_MaxYear_Transition" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test20_BVA_Month30_Exceed" classname="NextDateUnitTest" time="0.002"/>
-  <testcase name="test31_DT_Month30_DayLess30" classname="NextDateUnitTest" time="0.002"/>
-  <testcase name="test03_ECP_Valid_EndOfMonth31" classname="NextDateUnitTest" time="0.002"/>
-  <testcase name="test02_ECP_Valid_EndOfMonth30" classname="NextDateUnitTest" time="0.001"/>
-  <testcase name="test14_BVA_MaxYear_NormalDay" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test20_BVA_Month30_Exceed" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test31_DT_Month30_DayLess30" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test03_ECP_Valid_EndOfMonth31" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test02_ECP_Valid_EndOfMonth30" classname="NextDateUnitTest" time="0.002"/>
+  <testcase name="test14_BVA_MaxYear_NormalDay" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test12_BVA_MinYear_Minus1" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test19_BVA_Month30_Boundary" classname="NextDateUnitTest" time="0.001"/>
   <testcase name="test21_BVA_Feb_NonLeap_Boundary" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test36_DT_Invalid_FebLeap" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test36_DT_Invalid_FebLeap" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test25_BVA_JustBeforeEndOfMonth" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test17_BVA_Month_Max" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test11_BVA_MinYear" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test17_BVA_Month_Max" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test11_BVA_MinYear" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test10_ECP_Invalid_DayTooHighGeneric" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test07_ECP_Invalid_MonthTooLow" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test24_BVA_Feb_Leap_Exceed" classname="NextDateUnitTest" time="0.002"/>
-  <testcase name="test29_DT_NonLeap_NotDiv4" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test24_BVA_Feb_Leap_Exceed" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test29_DT_NonLeap_NotDiv4" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test28_DT_NonLeap_Div100_Not400" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test22_BVA_Feb_NonLeap_Exceed" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test05_ECP_Invalid_YearTooLow" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[1]" classname="NextDateUnitTest" time="0.003"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[2]" classname="NextDateUnitTest" time="0.002"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[3]" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[1]" classname="NextDateUnitTest" time="0.023"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[2]" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[3]" classname="NextDateUnitTest" time="0.001"/>
   <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[4]" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[5]" classname="NextDateUnitTest" time="0.001"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[6]" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[7]" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[5]" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[6]" classname="NextDateUnitTest" time="0.002"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[7]" classname="NextDateUnitTest" time="0.001"/>
   <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[8]" classname="NextDateUnitTest" time="0.001"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[9]" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[10]" classname="NextDateUnitTest" time="0.001"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[11]" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[9]" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[10]" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[11]" classname="NextDateUnitTest" time="0.001"/>
   <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[12]" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[13]" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[13]" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[14]" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[15]" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test_PICT_NextDate_Generated(int, int, int, String)[16]" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test15_BVA_MaxYear_Plus1" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test38_DT_Invalid_Month30" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test09_ECP_Invalid_DayTooLow" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test15_BVA_MaxYear_Plus1" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test38_DT_Invalid_Month30" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test09_ECP_Invalid_DayTooLow" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test37_DT_Invalid_FebNonLeap" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test34_DT_EndOfYear_Leap" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test34_DT_EndOfYear_Leap" classname="NextDateUnitTest" time="0.001"/>
   <testcase name="test32_DT_Month31_Day31" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test33_DT_Month31_DayLess31" classname="NextDateUnitTest" time="0.0"/>
   <testcase name="test08_ECP_Invalid_MonthTooHigh" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test27_DT_Leap_Div4_Not100" classname="NextDateUnitTest" time="0.0"/>
-  <testcase name="test35_DT_EndOfYear_NonLeap" classname="NextDateUnitTest" time="0.0"/>
+  <testcase name="test27_DT_Leap_Div4_Not100" classname="NextDateUnitTest" time="0.001"/>
+  <testcase name="test35_DT_EndOfYear_NonLeap" classname="NextDateUnitTest" time="0.001"/>
 </testsuite>

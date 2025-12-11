@@ -8,22 +8,22 @@ package src.do_an_sw;
  *
  * @author ADMIN
  */
-public class KtraTamGiac {
-    public static String Tamgiac(double a, double b, double c) {
+public class Triangle {
+    public static String Triangle(double a, double b, double c) {
         
         // 1. Kiểm tra tính hợp lệ và cạnh dương
         if (a <= 0 || b <= 0 || c <= 0) {
-            return "Cac canh phai lon hon 0";
+            return "Sides must be > 0";
         }
         
         // Kiểm tra Bất đẳng thức tam giác
         if (a + b <= c || a + c <= b || b + c <= a) {
-            return "Khong phai la tam giac";
+            return "Not a triangle";
         }
 
         // Kiểm tra Tam giác đều 
         if (a == b && b == c) {
-            return "Tam giac deu";
+            return "Equilateral Triangle";
         } 
         
         //  Kiểm tra Tam giác vuông 
@@ -34,21 +34,21 @@ public class KtraTamGiac {
             
             // Nếu nó là tam giác vuông, kiểm tra xem nó có phải là Vuông Cân không.
             if (a == b || a == c || b == c) {
-                 return "Tam giac vuong can";
+                 return "Isosceles Right Triangle";
             } else {
-                 return "Tam giac vuong";
+                 return "Right Triangle";
             }
         }
         
         // Kiểm tra Tam giác cân 
         // Chỉ còn là Tam giác Cân thường
         if (a == b || a == c || b == c) {
-            return "Tam giac can";
+            return "Isosceles Triangle";
         } 
         
         // Tam giác thường 
         // Trường hợp còn lại: Tam giác thường
-        return "Tam giac thuong";
+        return "Scalene Triangle";
     }
     
     

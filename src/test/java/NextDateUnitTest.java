@@ -1,3 +1,8 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit5TestClass.java to edit this template
+ */
+
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -10,8 +15,8 @@ public class NextDateUnitTest {
 
     // =========================================================================
     // I. PHÂN VÙNG TƯƠNG ĐƯƠNG (EQUIVALENCE PARTITIONING - ECP) (10 Tests)
-    // Chia miền dữ liệu thành các lớp hợp lệ và không hợp lệ đại diện.
     // =========================================================================
+    
     @Test
     void test01_ECP_Valid_NormalDate() {
         // Vùng hợp lệ: Ngày giữa tháng, năm thường
@@ -39,43 +44,43 @@ public class NextDateUnitTest {
     @Test
     void test05_ECP_Invalid_YearTooLow() {
         // Vùng không hợp lệ: Năm < 1582
-        assertEquals("Nam nam ngoai pham vi (1582 - 3000).", NextDate.getNextDate(1, 9, 1500));
+        assertEquals("Year out of valid range (1582 - 3000).", NextDate.getNextDate(1, 9, 1500));
     }
 
     @Test
     void test06_ECP_Invalid_YearTooHigh() {
         // Vùng không hợp lệ: Năm > 3000
-        assertEquals("Nam nam ngoai pham vi (1582 - 3000).", NextDate.getNextDate(1, 11, 3001));
+        assertEquals("Year out of valid range (1582 - 3000).", NextDate.getNextDate(1, 11, 3001));
     }
 
     @Test
     void test07_ECP_Invalid_MonthTooLow() {
         // Vùng không hợp lệ: Tháng < 1
-        assertEquals("Thang khong hop le (1 - 12).", NextDate.getNextDate(1, 0, 2025));
+        assertEquals("Invalid Month (1 - 12).", NextDate.getNextDate(1, 0, 2025));
     }
 
     @Test
     void test08_ECP_Invalid_MonthTooHigh() {
         // Vùng không hợp lệ: Tháng > 12
-        assertEquals("Thang khong hop le (1 - 12).", NextDate.getNextDate(1, 13, 2025));
+        assertEquals("Invalid Month (1 - 12).", NextDate.getNextDate(1, 13, 2025));
     }
 
     @Test
     void test09_ECP_Invalid_DayTooLow() {
         // Vùng không hợp lệ: Ngày < 1
-        assertEquals("Ngay khong hop le (1 - 31).", NextDate.getNextDate(0, 1, 2025));
+        assertEquals("Invalid Day (1 - 31).", NextDate.getNextDate(0, 1, 2025));
     }
 
     @Test
     void test10_ECP_Invalid_DayTooHighGeneric() {
-        // Vùng không hợp lệ: Ngày > 31 (chung)
-        assertEquals("Ngay khong hop le (1 - 31).", NextDate.getNextDate(32, 1, 2025));
+        // Vùng không hợp lệ: Ngày > 31 (chung cho check if (day > 31))
+        assertEquals("Invalid Day (1 - 31).", NextDate.getNextDate(32, 1, 2025));
     }
 
     // =========================================================================
     // II. PHÂN TÍCH GIÁ TRỊ BIÊN (BOUNDARY VALUE ANALYSIS - BVA) (15 Tests)
-    // Kiểm tra tại các điểm biên Min, Min-1, Max, Max+1, JustBelow, JustAbove.
     // =========================================================================
+    
     @Test
     void test11_BVA_MinYear() {
         // Biên dưới năm: 1582
@@ -85,14 +90,14 @@ public class NextDateUnitTest {
     @Test
     void test12_BVA_MinYear_Minus1() {
         // Dưới biên năm: 1581
-        assertEquals("Nam nam ngoai pham vi (1582 - 3000).", NextDate.getNextDate(31, 12, 1580));
+        assertEquals("Year out of valid range (1582 - 3000).", NextDate.getNextDate(31, 12, 1580));
     }
 
     @Test
     void test13_BVA_MaxYear_BoundaryLimit() {
         // Biên trên năm: 3000 (Xử lý ngày cuối cùng của năm max)
         // Code logic: if (year < 3000) nextYear = year + 1 else return Error
-        assertEquals("Khong the tinh ngay ke tiep (Da dat gioi han nam 3000)", NextDate.getNextDate(31, 12, 3000));
+        assertEquals("Cannot calculate next date (Year limit 3000 reached).", NextDate.getNextDate(31, 12, 3000));
     }
 
     @Test
@@ -104,7 +109,7 @@ public class NextDateUnitTest {
     @Test
     void test15_BVA_MaxYear_Plus1() {
         // Trên biên năm: 3001
-        assertEquals("Nam nam ngoai pham vi (1582 - 3000).", NextDate.getNextDate(1, 1, 3001));
+        assertEquals("Year out of valid range (1582 - 3000).", NextDate.getNextDate(1, 1, 3001));
     }
 
     @Test
@@ -133,8 +138,8 @@ public class NextDateUnitTest {
 
     @Test
     void test20_BVA_Month30_Exceed() {
-        // Vượt biên tháng 30 ngày: 31/04
-        assertEquals("Ngay khong hop le 4/2025 (Toi da 30 ngay).", NextDate.getNextDate(31, 4, 2025));
+        // Vượt biên tháng 30 ngày: 31/4 -> Lỗi logic ngày trong tháng
+        assertEquals("Invalid date 4/2025 (Max 30 day).", NextDate.getNextDate(31, 4, 2025));
     }
 
     @Test
@@ -146,7 +151,7 @@ public class NextDateUnitTest {
     @Test
     void test22_BVA_Feb_NonLeap_Exceed() {
         // Vượt biên tháng 2 năm không nhuận: 29
-        assertEquals("Ngay khong hop le 2/2025 (Toi da 28 ngay).", NextDate.getNextDate(29, 2, 2025));
+        assertEquals("Invalid date 2/2025 (Max 28 day).", NextDate.getNextDate(29, 2, 2025));
     }
 
     @Test
@@ -158,7 +163,7 @@ public class NextDateUnitTest {
     @Test
     void test24_BVA_Feb_Leap_Exceed() {
         // Vượt biên tháng 2 nhuận: 30
-        assertEquals("Ngay khong hop le 2/2024 (Toi da 29 ngay).", NextDate.getNextDate(30, 2, 2024));
+        assertEquals("Invalid date 2/2024 (Max 29 day).", NextDate.getNextDate(30, 2, 2024));
     }
 
     @Test
@@ -169,8 +174,8 @@ public class NextDateUnitTest {
 
     // =========================================================================
     // III. BẢNG QUYẾT ĐỊNH (DECISION TABLE) (15 Tests)
-    // Kiểm tra các luật logic phức tạp: Năm nhuận và độ dài tháng.
     // =========================================================================
+    
     // --- Logic Năm Nhuận ---
     @Test
     void test26_DT_Leap_Div400() {
@@ -233,23 +238,23 @@ public class NextDateUnitTest {
         assertEquals("1/1/2026", NextDate.getNextDate(31, 12, 2025));
     }
 
-    // --- Các trường hợp invalid logic ---
+    // --- Các trường hợp invalid logic cụ thể ---
     @Test
     void test36_DT_Invalid_FebLeap() {
         // Năm nhuận, ngày 30/2 -> Lỗi
-        assertEquals("Ngay khong hop le 2/2024 (Toi da 29 ngay).", NextDate.getNextDate(30, 2, 2024));
+        assertEquals("Invalid date 2/2024 (Max 29 day).", NextDate.getNextDate(30, 2, 2024));
     }
 
     @Test
     void test37_DT_Invalid_FebNonLeap() {
         // Năm thường, ngày 29/2 -> Lỗi
-        assertEquals("Ngay khong hop le 2/2025 (Toi da 28 ngay).", NextDate.getNextDate(29, 2, 2025));
+        assertEquals("Invalid date 2/2025 (Max 28 day).", NextDate.getNextDate(29, 2, 2025));
     }
 
     @Test
     void test38_DT_Invalid_Month30() {
         // Tháng 4, ngày 31 -> Lỗi
-        assertEquals("Ngay khong hop le 4/2025 (Toi da 30 ngay).", NextDate.getNextDate(31, 4, 2025));
+        assertEquals("Invalid date 4/2025 (Max 30 day).", NextDate.getNextDate(31, 4, 2025));
     }
 
     @Test
@@ -264,11 +269,12 @@ public class NextDateUnitTest {
         assertEquals("29/2/2024", NextDate.getNextDate(28, 2, 2024));
     }
 
+    // =========================================================================
+    // IV. CÁC TRƯỜNG HỢP PICT (COMBINATORIAL)
+    // =========================================================================
+    
     @ParameterizedTest(name = "PICT Case {index}: {0}/{1}/{2} -> Expect: {3}")
     @CsvSource({
-        // Dưới đây là ví dụ các dòng do PICT sinh ra (Bạn hãy thay thế bằng kết quả chạy tool thực tế của bạn)
-        // Format: "Day, Month, Year, ExpectedResult"
-        
         "30, 4, 2024, 1/5/2024",
         "1, 2, 2024, 2/2/2024",
         "29, 2, 2024, 1/3/2024",
@@ -284,13 +290,9 @@ public class NextDateUnitTest {
         "29, 4, 2024, 30/4/2024",
         "30, 12, 2025, 31/12/2025",
         "31, 12, 2025, 1/1/2026",
-        "28, 12, 2025, 29/12/2025",
-
-
-    
-    // ... Hãy copy thêm các dòng từ file Excel PICT của bạn vào đây ...
-})
-void test_PICT_NextDate_Generated(int day, int month, int year, String expectedResult) {
-    assertEquals(expectedResult, NextDate.getNextDate(day, month, year));
-}
+        "28, 12, 2025, 29/12/2025"
+    })
+    void test_PICT_NextDate_Generated(int day, int month, int year, String expectedResult) {
+        assertEquals(expectedResult, NextDate.getNextDate(day, month, year));
+    }
 }
